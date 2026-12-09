@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINUKK | Bridal Rentals &amp; Makeover Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdf9f6;
+      color: #2b2121;
+      line-height: 1.6;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #6d2e3d;
+    }
+    .nav-btn {
+      background: #6d2e3d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .hero {
+      text-align: center;
+      padding: 64px 24px 52px;
+      background: linear-gradient(180deg, #f8ece8 0%, #fdf9f6 100%);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #a66a58;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      line-height: 1.2;
+      color: #6d2e3d;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: #5e4b4b;
+      max-width: 340px;
+      margin: 0 auto 28px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: #6d2e3d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(109, 46, 61, 0.25);
+    }
+    .btn-link {
+      display: block;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #6d2e3d;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .section {
+      padding: 36px 20px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #6d2e3d;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .gallery-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .gallery-card.wide {
+      grid-column: span 2;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #efe2dc;
+    }
+    .gallery-card p {
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5e4b4b;
+      text-align: center;
+    }
+    .service-card {
+      background: #ffffff;
+      padding: 18px 20px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      border-left: 4px solid #c89b7b;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .service-card h3 {
+      font-size: 15px;
+      color: #6d2e3d;
+      margin-bottom: 4px;
+    }
+    .service-card p {
+      font-size: 13px;
+      color: #6b5757;
+    }
+    .contact-card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      font-size: 14px;
+      color: #4a3b3b;
+    }
+    .contact-card p {
+      margin-bottom: 10px;
+    }
+    .contact-card a {
+      color: #6d2e3d;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .map-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 20px;
+      border: 1.5px solid #6d2e3d;
+      border-radius: 24px;
+      color: #6d2e3d;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px 36px;
+      font-size: 12px;
+      color: #8c7878;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">MINUKK</div>
+    <a href="https://wa.me/917356738601" class="nav-btn">Book Now</a>
+  </nav>
+
+  <section class="hero">
+    <span class="tag">Adimali's Bridal Studio</span>
+    <h1>Elegance for Your Special Day</h1>
+    <p>Bridal lehenga &amp; gown rentals, bespoke makeovers, photography, and complete event management.</p>
+    <a href="https://wa.me/917356738601" class="btn-primary">Book on WhatsApp</a>
+    <a href="#services" class="btn-link">Explore Services &darr;</a>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Our Work</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card wide">
+        <img src="photo1.jpg" alt="Bridal Makeover">
+        <p>Bridal &amp; Party Makeover</p>
+      </div>
+      <div class="gallery-card">
+        <img src="photo2.jpg" alt="Bridal Lehenga Rentals">
+        <p>Lehenga &amp; Gown Rentals</p>
+      </div>
+      <div class="gallery-card">
+        <img src="photo3.jpg" alt="Photography and Events">
+        <p>Photography &amp; Events</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="service-card">
+      <h3>Bridal Lehenga &amp; Gowns Rentals</h3>
+      <p>Handpicked designer bridal lehengas, reception gowns, and statement outfits available for rent.</p>
+    </div>
+    <div class="service-card">
+      <h3>Bridal &amp; Party Makeover</h3>
+      <p>HD and airbrush bridal looks, hairstyling, and party makeovers tailored to your features.</p>
+    </div>
+    <div class="service-card">
+      <h3>Photography &amp; Videography</h3>
+      <p>Candid wedding photography, cinematic videography, and pre-wedding shoots to capture every moment.</p>
+    </div>
+    <div class="service-card">
+      <h3>Event Management</h3>
+      <p>End-to-end wedding and celebration planning, stage decor, and coordination for a stress-free day.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 class="section-title">Visit Us</h2>
+    <div class="contact-card">
+      <p><strong>Address:</strong> 1st Floor, AIM Complex, Vivekanandha Road, Opposite Police Station, Adimali</p>
+      <p><strong>Hours:</strong> Mon – Sat, 9:30 AM – 7:00 PM</p>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/917356738601">+91 73567 38601</a></p>
+      <p><strong>Instagram:</strong> <a href="https://instagram.com/minukk___">@minukk___</a></p>
+      <a href="https://maps.app.goo.gl/4jEcpfCuLtAKkgKNA?g_st=ic" class="map-btn">Open in Google Maps</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 MINUKK Bridal Rentals &amp; Makeover Studio
+  </footer>
+
+</body>
+</html>
