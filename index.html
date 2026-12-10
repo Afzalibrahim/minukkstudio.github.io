@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -13,17 +13,22 @@
       background-color: #fdf9f6;
       color: #2b2121;
       line-height: 1.6;
+      overflow-x: hidden;
     }
+
+    /* Frosted Glass Sticky Navbar */
     .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 20px;
-      background: #ffffff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(109, 46, 61, 0.06);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
     .logo {
       font-family: 'Playfair Display', serif;
@@ -33,34 +38,82 @@
       color: #6d2e3d;
     }
     .nav-btn {
-      background: #6d2e3d;
+      background: linear-gradient(135deg, #7d3647, #59222f);
       color: #ffffff;
       text-decoration: none;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 500;
+      box-shadow: 0 4px 12px rgba(109, 46, 61, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .nav-btn:active { transform: translateY(2px) scale(0.97); }
+
+    /* 3D Hero Stage */
     .hero {
+      position: relative;
       text-align: center;
-      padding: 64px 24px 52px;
-      background: linear-gradient(180deg, #f8ece8 0%, #fdf9f6 100%);
+      padding: 72px 24px 58px;
+      background: linear-gradient(180deg, #f6e6e0 0%, #fdf9f6 100%);
+      overflow: hidden;
+      perspective: 1000px;
     }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.55;
+      pointer-events: none;
+      animation: floatOrb 7s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 180px; height: 180px;
+      background: #e6b8a2;
+      top: -40px; left: -40px;
+    }
+    .orb-2 {
+      width: 220px; height: 220px;
+      background: #d9a5b3;
+      bottom: -60px; right: -50px;
+      animation-delay: -3.5s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(18px, 22px, 0) scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: hero3dIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes hero3dIn {
+      0% { opacity: 0; transform: perspective(900px) rotateX(12deg) translateY(30px); }
+      100% { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0); }
+    }
+
     .tag {
       display: inline-block;
       font-size: 11px;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #a66a58;
-      margin-bottom: 12px;
+      color: #8f5646;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(200, 155, 123, 0.35);
+      margin-bottom: 16px;
       font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 34px;
-      line-height: 1.2;
+      font-size: 36px;
+      line-height: 1.18;
       color: #6d2e3d;
       margin-bottom: 14px;
+      text-shadow: 0 2px 12px rgba(109, 46, 61, 0.08);
     }
     .hero p {
       font-size: 14px;
@@ -70,70 +123,96 @@
     }
     .btn-primary {
       display: inline-block;
-      background: #6d2e3d;
+      background: linear-gradient(135deg, #7d3647, #59222f);
       color: #ffffff;
       text-decoration: none;
-      padding: 14px 30px;
+      padding: 14px 32px;
       border-radius: 30px;
       font-size: 14px;
       font-weight: 500;
-      box-shadow: 0 6px 18px rgba(109, 46, 61, 0.25);
+      box-shadow: 0 10px 24px rgba(109, 46, 61, 0.3), inset 0 1px 1px rgba(255,255,255,0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(109, 46, 61, 0.35);
+    }
+    .btn-primary:active { transform: translateY(1px); }
     .btn-link {
       display: block;
-      margin-top: 14px;
+      margin-top: 16px;
       font-size: 13px;
       color: #6d2e3d;
       text-decoration: none;
       font-weight: 500;
     }
+
+    /* Sections & Smooth 3D Scroll Reveal */
     .section {
-      padding: 36px 20px;
+      padding: 38px 20px;
       max-width: 480px;
       margin: 0 auto;
     }
     .section-title {
       font-family: 'Playfair Display', serif;
-      font-size: 24px;
+      font-size: 25px;
       color: #6d2e3d;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
+    .reveal {
+      opacity: 0;
+      transform: perspective(900px) rotateX(10deg) translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: perspective(900px) rotateX(0deg) translateY(0);
+    }
+
+    /* 3D Gallery Cards */
     .gallery-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
+      perspective: 1000px;
     }
     .gallery-card {
       background: #ffffff;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      box-shadow: 0 12px 26px rgba(60, 28, 34, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .gallery-card.wide {
-      grid-column: span 2;
-    }
+    .gallery-card.wide { grid-column: span 2; }
     .gallery-card img {
       width: 100%;
-      height: 190px;
+      height: 195px;
       object-fit: cover;
       display: block;
       background: #efe2dc;
+      transition: transform 0.5s ease;
     }
+    .gallery-card:hover img { transform: scale(1.04); }
     .gallery-card p {
-      padding: 10px 12px;
+      padding: 11px 12px;
       font-size: 12px;
       font-weight: 500;
       color: #5e4b4b;
       text-align: center;
     }
+
+    /* 3D Service Cards */
     .service-card {
       background: #ffffff;
       padding: 18px 20px;
-      border-radius: 14px;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      margin-bottom: 14px;
       border-left: 4px solid #c89b7b;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      box-shadow: 0 10px 22px rgba(60, 28, 34, 0.07), 0 2px 5px rgba(0,0,0,0.03);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .service-card h3 {
       font-size: 15px;
@@ -144,38 +223,56 @@
       font-size: 13px;
       color: #6b5757;
     }
+
+    /* 3D Contact Card */
     .contact-card {
       background: #ffffff;
       padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      border-radius: 18px;
+      box-shadow: 0 14px 30px rgba(60, 28, 34, 0.09);
       font-size: 14px;
       color: #4a3b3b;
     }
-    .contact-card p {
-      margin-bottom: 10px;
-    }
+    .contact-card p { margin-bottom: 10px; }
     .contact-card a {
       color: #6d2e3d;
       font-weight: 600;
       text-decoration: none;
     }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
     .map-btn {
       display: inline-block;
-      margin-top: 8px;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border: 1.5px solid #6d2e3d;
       border-radius: 24px;
       color: #6d2e3d;
       font-size: 13px;
       font-weight: 500;
       text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .map-btn:hover {
+      background: #6d2e3d;
+      color: #ffffff;
+      transform: translateY(-2px);
     }
     footer {
       text-align: center;
       padding: 24px 16px 36px;
       font-size: 12px;
       color: #8c7878;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .hero-content { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
@@ -187,25 +284,29 @@
   </nav>
 
   <section class="hero">
-    <span class="tag">Adimali's Bridal Studio</span>
-    <h1>Elegance for Your Special Day</h1>
-    <p>Bridal lehenga &amp; gown rentals, bespoke makeovers, photography, and complete event management.</p>
-    <a href="https://wa.me/917356738601" class="btn-primary">Book on WhatsApp</a>
-    <a href="#services" class="btn-link">Explore Services &darr;</a>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="hero-content">
+      <span class="tag">Adimali's Bridal Studio</span>
+      <h1>Elegance for Your Special Day</h1>
+      <p>Bridal lehenga &amp; gown rentals, bespoke makeovers, photography, and complete event management.</p>
+      <a href="https://wa.me/917356738601" class="btn-primary">Book on WhatsApp</a>
+      <a href="#services" class="btn-link">Explore Services &darr;</a>
+    </div>
   </section>
 
   <section class="section">
-    <h2 class="section-title">Our Work</h2>
+    <h2 class="section-title reveal">Our Work</h2>
     <div class="gallery-grid">
-      <div class="gallery-card wide">
+      <div class="gallery-card wide tilt reveal">
         <img src="IMG_0198.webp" alt="Bridal Makeover">
         <p>Bridal &amp; Party Makeover</p>
       </div>
-      <div class="gallery-card">
+      <div class="gallery-card tilt reveal">
         <img src="IMG_9979_Original.jpeg" alt="Bridal Lehenga Rentals">
         <p>Lehenga &amp; Gown Rentals</p>
       </div>
-      <div class="gallery-card">
+      <div class="gallery-card tilt reveal">
         <img src="IMG_0112.jpeg" alt="Photography and Events">
         <p>Photography &amp; Events</p>
       </div>
@@ -213,39 +314,71 @@
   </section>
 
   <section class="section" id="services">
-    <h2 class="section-title">Our Services</h2>
-    <div class="service-card">
+    <h2 class="section-title reveal">Our Services</h2>
+    <div class="service-card tilt reveal">
       <h3>Bridal Lehenga &amp; Gowns Rentals</h3>
       <p>Handpicked designer bridal lehengas, reception gowns, and statement outfits available for rent.</p>
     </div>
-    <div class="service-card">
+    <div class="service-card tilt reveal">
       <h3>Bridal &amp; Party Makeover</h3>
       <p>HD and airbrush bridal looks, hairstyling, and party makeovers tailored to your features.</p>
     </div>
-    <div class="service-card">
+    <div class="service-card tilt reveal">
       <h3>Photography &amp; Videography</h3>
       <p>Candid wedding photography, cinematic videography, and pre-wedding shoots to capture every moment.</p>
     </div>
-    <div class="service-card">
+    <div class="service-card tilt reveal">
       <h3>Event Management</h3>
       <p>End-to-end wedding and celebration planning, stage decor, and coordination for a stress-free day.</p>
     </div>
   </section>
 
   <section class="section" id="contact">
-    <h2 class="section-title">Visit Us</h2>
-    <div class="contact-card">
+    <h2 class="section-title reveal">Visit Us</h2>
+    <div class="contact-card reveal">
       <p><strong>Address:</strong> 1st Floor, AIM Complex, Vivekanandha Road, Opposite Police Station, Adimali</p>
       <p><strong>Hours:</strong> Mon – Sat, 9:30 AM – 7:00 PM</p>
       <p><strong>WhatsApp:</strong> <a href="https://wa.me/917356738601">+91 73567 38601</a></p>
       <p><strong>Instagram:</strong> <a href="https://instagram.com/minukk___">@minukk___</a></p>
-      <a href="https://maps.app.goo.gl/4jEcpfCuLtAKkgKNA?g_st=ic" class="map-btn">Open in Google Maps</a>
+      <div class="btn-row">
+        <a href="https://maps.app.goo.gl/4jEcpfCuLtAKkgKNA?g_st=ic" class="map-btn">Open in Google Maps</a>
+        <button onclick="if(navigator.share){navigator.share({title:'MINUKK Bridal Studio',url:'https://minukkstudio.github.io/'})}else{window.open('https://wa.me/?text=https://minukkstudio.github.io/')}" class="map-btn">Share Website</button>
+      </div>
     </div>
   </section>
 
   <footer>
     &copy; 2026 MINUKK Bridal Rentals &amp; Makeover Studio
   </footer>
+
+  <script>
+    // Smooth 3D scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Interactive 3D tilt on touch & mouse move
+    document.querySelectorAll('.tilt').forEach((card) => {
+      const tiltCard = (x, y, rect) => {
+        const rotateX = ((y - rect.top) / rect.height - 0.5) * -10;
+        const rotateY = ((x - rect.left) / rect.width - 0.5) * 10;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      };
+      card.addEventListener('mousemove', (e) => tiltCard(e.clientX, e.clientY, card.getBoundingClientRect()));
+      card.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        tiltCard(t.clientX, t.clientY, card.getBoundingClientRect());
+      }, { passive: true });
+      const reset = () => { card.style.transform = ''; };
+      card.addEventListener('mouseleave', reset);
+      card.addEventListener('touchend', reset);
+    });
+  </script>
 
 </body>
 </html>
